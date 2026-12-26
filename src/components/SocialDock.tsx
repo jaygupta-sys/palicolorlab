@@ -72,7 +72,8 @@ const SOCIAL_ITEMS = [
   },
   {
     name: "WhatsApp",
-    href: "#contact",
+    href: "https://wa.me/919872789602",
+    external: true,
     bgColor: "#25D366",
     icon: (
       <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 fill-white">
@@ -109,6 +110,12 @@ export function SocialDock() {
         <a
           key={item.name}
           href={item.href}
+          target={"external" in item && item.external ? "_blank" : undefined}
+          rel={
+            "external" in item && item.external
+              ? "noopener noreferrer"
+              : undefined
+          }
           aria-label={item.name}
           title={item.name}
           style={{

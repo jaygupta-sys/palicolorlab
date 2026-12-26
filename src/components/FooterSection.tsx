@@ -10,13 +10,17 @@ const EXPLORE_LINKS = [
 ];
 
 const FOLLOW_LINKS = [
-  { label: "Instagram", href: "#top" },
-  { label: "Facebook", href: "#top" },
-  { label: "YouTube", href: "#top" },
-  { label: "LinkedIn", href: "#top" },
-  { label: "Threads", href: "#top" },
-  { label: "Google reviews", href: "#reviews" },
-  { label: "WhatsApp", href: "#top" },
+  { label: "Instagram", href: "#top", external: false },
+  { label: "Facebook", href: "#top", external: false },
+  { label: "YouTube", href: "#top", external: false },
+  { label: "LinkedIn", href: "#top", external: false },
+  { label: "Threads", href: "#top", external: false },
+  { label: "Google reviews", href: "#reviews", external: false },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/919872789602",
+    external: true,
+  },
 ];
 
 export function FooterSection() {
@@ -88,18 +92,20 @@ export function FooterSection() {
               <li>Ludhiana, Punjab</li>
               <li>
                 <a
-                  href="#studio"
+                  href="https://wa.me/919872789602"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="transition-colors hover:text-[#C2592B]"
                 >
-                  Visit Our Studio
+                  +91 98727 89602 (WhatsApp)
                 </a>
               </li>
               <li>
                 <a
-                  href="#portfolio"
+                  href="#studio"
                   className="transition-colors hover:text-[#C2592B]"
                 >
-                  Book a Shoot
+                  Visit Our Studio
                 </a>
               </li>
             </ul>
@@ -115,6 +121,8 @@ export function FooterSection() {
                 <li key={item.label}>
                   <a
                     href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
                     className="transition-colors hover:text-[#C2592B]"
                   >
                     {item.label}
